@@ -1,0 +1,390 @@
+/* =====================================================================
+   CONVERSOR EM DÓLAR — TEMA "SYSTEM WINDOW"
+   Direção de arte inspirada em Solo Leveling (paleta do "Sistema" /
+   Monarca das Sombras). Este arquivo não depende de nenhuma alteração
+   estrutural do HTML — todos os seletores usam tag, id (#number,
+   #resultado) e o elemento <button>/<label>/<h1> já existentes.
+   ===================================================================== */
+
+/* ---------------------------------------------------------------------
+   1. Fontes
+   - Cinzel: serifada/épica → toque "gótico"/monarca no título
+   - Rajdhani: geométrica e técnica → corpo, label, input, botão
+   - Share Tech Mono: monoespaçada → tag de sistema e leitura do resultado
+   --------------------------------------------------------------------- */
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap');
+
+/* ---------------------------------------------------------------------
+   2. Variáveis globais (tokens de design)
+   --------------------------------------------------------------------- */
+:root {
+  --void: #04060d;
+  --abyss-deep: #070c1c;
+  --abyss-mid: #0d1730;
+  --abyss-edge: #121f44;
+
+  --system-cyan: #3ddcff;
+  --system-cyan-bright: #b7f5ff;
+  --system-cyan-dim: rgba(61, 220, 255, 0.45);
+  --system-cyan-dim2: rgba(61, 220, 255, 0.22);
+
+  --shadow-violet: #8b6bff;
+  --shadow-violet-dim: rgba(139, 107, 255, 0.4);
+
+  --text-primary: #e7f1ff;
+  --text-muted: #88a0cc;
+
+  /* "janela do sistema" — cantos recortados (estilo HUD) */
+  --clip-window: polygon(
+    20px 0%, calc(100% - 20px) 0%, 100% 20px,
+    100% calc(100% - 20px), calc(100% - 20px) 100%,
+    20px 100%, 0% calc(100% - 20px), 0% 20px
+  );
+
+  /* recorte menor, usado em input/botão para manter a mesma linguagem visual */
+  --clip-control: polygon(
+    10px 0%, calc(100% - 10px) 0%, 100% 10px,
+    100% calc(100% - 10px), calc(100% - 10px) 100%,
+    10px 100%, 0% calc(100% - 10px), 0% 10px
+  );
+}
+
+/* ---------------------------------------------------------------------
+   3. Reset básico
+   --------------------------------------------------------------------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+/* ---------------------------------------------------------------------
+   4. Fundo da página — o "vazio" atrás da janela do sistema
+   --------------------------------------------------------------------- */
+html {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  -webkit-text-size-adjust: 100%;
+  background:
+    radial-gradient(ellipse 1200px 700px at 50% -10%, var(--abyss-mid), transparent 60%),
+    radial-gradient(circle at 85% 100%, rgba(139, 107, 255, 0.10), transparent 55%),
+    linear-gradient(180deg, var(--void) 0%, #000 100%);
+  scrollbar-color: var(--system-cyan) var(--void);
+  scrollbar-width: thin;
+}
+
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: var(--void); }
+::-webkit-scrollbar-thumb {
+  background: var(--system-cyan);
+  box-shadow: 0 0 6px var(--system-cyan);
+}
+
+::selection {
+  background: var(--system-cyan);
+  color: #021018;
+}
+
+/* ---------------------------------------------------------------------
+   5. A "Janela do Sistema" — body atua como o painel central
+   --------------------------------------------------------------------- */
+body {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  padding: 48px 40px 40px;
+  font-family: 'Rajdhani', sans-serif;
+  color: var(--text-primary);
+
+  background: linear-gradient(165deg, var(--abyss-edge) 0%, var(--abyss-deep) 55%, var(--void) 100%);
+  border: 1px solid rgba(61, 220, 255, 0.4);
+  clip-path: var(--clip-window);
+
+  filter:
+    drop-shadow(0 0 1px rgba(61, 220, 255, 0.55))
+    drop-shadow(0 0 35px rgba(61, 220, 255, 0.18))
+    drop-shadow(0 25px 45px rgba(0, 0, 0, 0.65));
+}
+
+/* brilho ambiente suave atrás do conteúdo (estático, sem animação — sutileza) */
+body::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(circle at 50% 0%, rgba(61, 220, 255, 0.16), transparent 60%);
+  pointer-events: none;
+}
+
+/* marcas de canto — estética de mira/HUD de jogo */
+body::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-image:
+    linear-gradient(var(--system-cyan), var(--system-cyan)),
+    linear-gradient(var(--system-cyan), var(--system-cyan)),
+    linear-gradient(var(--system-cyan), var(--system-cyan)),
+    linear-gradient(var(--system-cyan), var(--system-cyan)),
+    linear-gradient(var(--system-cyan), var(--system-cyan)),
+    linear-gradient(var(--system-cyan), var(--system-cyan)),
+    linear-gradient(var(--system-cyan), var(--system-cyan)),
+    linear-gradient(var(--system-cyan), var(--system-cyan));
+  background-size:
+    20px 2px, 2px 20px,
+    20px 2px, 2px 20px,
+    20px 2px, 2px 20px,
+    20px 2px, 2px 20px;
+  background-position:
+    14px 14px, 14px 14px,
+    calc(100% - 34px) 14px, calc(100% - 16px) 14px,
+    14px calc(100% - 16px), 14px calc(100% - 34px),
+    calc(100% - 34px) calc(100% - 16px), calc(100% - 16px) calc(100% - 34px);
+  filter: drop-shadow(0 0 3px var(--system-cyan));
+}
+
+/* ---------------------------------------------------------------------
+   6. Cabeçalho — h1 com "tag" de sistema e divisor
+   --------------------------------------------------------------------- */
+h1 {
+  position: relative;
+  margin: 0 0 28px;
+  text-align: center;
+  font-family: 'Cinzel', serif;
+  font-weight: 900;
+  font-size: clamp(24px, 5.5vw, 34px);
+  letter-spacing: 0.03em;
+  line-height: 1.25;
+  color: var(--text-primary);
+  text-shadow:
+    0 0 10px var(--system-cyan-dim),
+    0 0 26px var(--system-cyan-dim2),
+    0 2px 0 rgba(0, 0, 0, 0.6);
+}
+
+h1::before {
+  content: '⟦ SYSTEM WINDOW ⟧';
+  display: block;
+  margin-bottom: 14px;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  color: var(--system-cyan);
+  opacity: 0.85;
+  text-shadow: 0 0 6px var(--system-cyan-dim);
+}
+
+h1::after {
+  content: '';
+  display: block;
+  width: 64px;
+  height: 2px;
+  margin: 18px auto 0;
+  background: linear-gradient(90deg, transparent, var(--system-cyan), var(--shadow-violet), transparent);
+  box-shadow: 0 0 8px var(--system-cyan-dim);
+}
+
+/* ---------------------------------------------------------------------
+   7. Campo de entrada — label + input#number
+   --------------------------------------------------------------------- */
+label {
+  display: block;
+  margin-bottom: 10px;
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 500;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+#number {
+  display: block;
+  width: 100%;
+  margin-bottom: 28px;
+  padding: 14px 16px;
+  background: rgba(6, 12, 28, 0.7);
+  border: 1px solid rgba(61, 220, 255, 0.35);
+  clip-path: var(--clip-control);
+  color: var(--text-primary);
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.5);
+  transition: border-color 0.25s ease, filter 0.25s ease;
+  -moz-appearance: textfield;
+}
+
+#number::placeholder {
+  color: var(--text-muted);
+  opacity: 0.55;
+}
+
+#number:focus {
+  outline: none;
+  border-color: var(--system-cyan-bright);
+  filter: drop-shadow(0 0 10px var(--system-cyan-dim));
+}
+
+#number::-webkit-outer-spin-button,
+#number::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* ---------------------------------------------------------------------
+   8. Botão — "Converter"
+   --------------------------------------------------------------------- */
+button {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 15px 28px;
+  background: rgba(10, 18, 40, 0.55);
+  border: 1px solid var(--system-cyan);
+  clip-path: var(--clip-control);
+  color: var(--system-cyan-bright);
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  overflow: hidden;
+  transition: color 0.3s ease, background 0.3s ease;
+  filter: drop-shadow(0 0 6px var(--system-cyan-dim));
+}
+
+/* feixe de luz que cruza o botão no hover */
+button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -60%;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.6s ease;
+}
+
+button:hover::before {
+  left: 120%;
+}
+
+button:hover {
+  background: linear-gradient(135deg, rgba(61, 220, 255, 0.25), rgba(139, 107, 255, 0.25));
+  color: #ffffff;
+  animation: btnPulse 1.6s ease-in-out infinite;
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+button:focus-visible {
+  outline: 2px solid var(--system-cyan-bright);
+  outline-offset: 4px;
+}
+
+@keyframes btnPulse {
+  0%, 100% {
+    filter: drop-shadow(0 0 6px var(--system-cyan-dim));
+  }
+  50% {
+    filter: drop-shadow(0 0 18px var(--system-cyan)) drop-shadow(0 0 30px var(--shadow-violet-dim));
+  }
+}
+
+/* ---------------------------------------------------------------------
+   9. Resultado — #resultado
+   A animação de "ativação" (abertura de portal) dispara sozinha quando
+   o JavaScript insere texto dentro da div, usando o seletor :not(:empty).
+   Nenhuma alteração em script.js é necessária.
+   --------------------------------------------------------------------- */
+#resultado {
+  position: relative;
+  margin-top: 26px;
+  padding-top: 18px;
+  min-height: 30px;
+  text-align: center;
+  font-family: 'Share Tech Mono', monospace;
+}
+
+#resultado::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 70%;
+  height: 2px;
+  opacity: 0;
+  transform: translateX(-50%) scaleX(0);
+  background: linear-gradient(90deg, transparent, var(--system-cyan), var(--shadow-violet), transparent);
+}
+
+/* estado vazio — convida à ação, no lugar de um espaço em branco morto */
+#resultado:empty::after {
+  content: 'AGUARDANDO ENTRADA...';
+  display: block;
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  color: var(--text-muted);
+  opacity: 0.5;
+}
+
+/* estado preenchido — "o portal se abre" */
+#resultado:not(:empty) {
+  color: var(--system-cyan-bright);
+  font-size: 26px;
+  font-weight: 700;
+  text-shadow: 0 0 12px var(--system-cyan-dim), 0 0 28px var(--system-cyan-dim2);
+  animation: gateReveal 0.55s ease both;
+}
+
+#resultado:not(:empty)::before {
+  animation: lineDraw 0.5s ease forwards;
+}
+
+@keyframes gateReveal {
+  0% {
+    opacity: 0;
+    transform: scale(0.9);
+    filter: brightness(2);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    filter: brightness(1);
+  }
+}
+
+@keyframes lineDraw {
+  from {
+    opacity: 0.3;
+    transform: translateX(-50%) scaleX(0);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) scaleX(1);
+  }
+}
+
+@media (max-width: 480px) {
+  html { padding: 16px; }
+  body { padding: 40px 24px 32px; }
+  #resultado:not(:empty) { font-size: 22px; }
+}

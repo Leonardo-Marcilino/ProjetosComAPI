@@ -1,0 +1,330 @@
+/* =========================================================
+   CALCULADORA DE IMC — TEMA DRAGON BALL
+   Nenhuma tag, id, classe ou evento do HTML foi alterado.
+   Toda a estilização usa seletores de tag/id e pseudo-elementos.
+   ========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Bangers&family=Share+Tech+Mono&family=Rubik:wght@400;500;700&display=swap');
+
+:root {
+  --bg-sky-1: #0c1c3a;     /* céu noturno de batalha */
+  --bg-sky-2: #142b52;
+  --gi-orange: #f4760c;    /* gi do Goku */
+  --gi-orange-dark: #c0440a;
+  --ki-gold: #ffd23f;      /* aura Super Saiyajin */
+  --db-red: #e8392b;       /* estrela da esfera do dragão */
+  --scouter-green: #39ff6a;
+  --ink: #11131a;          /* contorno estilo mangá */
+  --paper: #fff8ec;        /* "papel" do painel */
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  background:
+    radial-gradient(circle at 85% 12%, rgba(255, 210, 63, 0.25), transparent 45%),
+    linear-gradient(160deg, var(--bg-sky-1) 0%, var(--bg-sky-2) 55%, var(--bg-sky-1) 100%);
+  background-attachment: fixed;
+}
+
+/* =========================================================
+   O <body> É O PRÓPRIO PAINEL (estilo "quadro de mangá")
+   ========================================================= */
+body {
+  max-width: 640px;
+  margin: 48px auto;
+  padding: 2.5rem;
+  background: var(--paper);
+  border: 4px solid var(--ink);
+  border-radius: 10px;
+  box-shadow:
+    10px 10px 0 var(--ink),
+    0 25px 50px rgba(0, 0, 0, 0.45);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  position: relative;
+  font-family: 'Rubik', sans-serif;
+  color: var(--ink);
+  line-height: 1.5;
+}
+
+/* Esferas decorativas espreitando pelos cantos do painel */
+body::before,
+body::after {
+  content: '';
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #fff2c4, var(--gi-orange) 55%, var(--gi-orange-dark) 100%);
+  box-shadow: 0 0 0 3px var(--ink), 0 0 16px rgba(255, 122, 26, 0.6);
+}
+body::before {
+  top: -17px;
+  left: 24px;
+}
+body::after {
+  bottom: -17px;
+  right: 24px;
+}
+
+/* =========================================================
+   TÍTULO — faixa de "capítulo de mangá"
+   ========================================================= */
+h1 {
+  margin: 0;
+  font-family: 'Bangers', cursive;
+  font-size: clamp(1.6rem, 5vw, 2.4rem);
+  text-align: center;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--paper);
+  background: linear-gradient(135deg, var(--gi-orange), var(--db-red));
+  padding: 0.9rem 1rem;
+  border: 3px solid var(--ink);
+  border-radius: 6px;
+  clip-path: polygon(2% 0, 100% 0, 98% 100%, 0 100%);
+  text-shadow:
+    2px 2px 0 var(--ink),
+    -2px -2px 0 var(--ink),
+    2px -2px 0 var(--ink),
+    -2px 2px 0 var(--ink);
+}
+
+/* =========================================================
+   FÓRMULA
+   ========================================================= */
+body > p:first-of-type {
+  text-align: center;
+  margin: 0;
+  font-size: 0.95rem;
+}
+body > p:first-of-type span {
+  display: inline-block;
+  margin-top: 0.4rem;
+  padding: 0.2rem 0.7rem;
+  background: var(--ki-gold);
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+  font-weight: 700;
+}
+
+/* Labels existem para acessibilidade, mas estão vazias no HTML —
+   ocultamos visualmente sem remover/alterar a tag. */
+label:empty {
+  display: none;
+}
+
+/* =========================================================
+   CAMPOS DE ENTRADA
+   ========================================================= */
+input[type="number"] {
+  width: 100%;
+  font-family: 'Rubik', sans-serif;
+  font-size: 1rem;
+  padding: 0.8rem 1rem;
+  background: #fff;
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  transition: box-shadow 0.15s ease, border-color 0.15s ease;
+}
+input[type="number"]::placeholder {
+  color: rgba(17, 19, 26, 0.45);
+  font-style: italic;
+}
+input[type="number"]:focus,
+input[type="number"]:focus-visible {
+  outline: none;
+  border-color: var(--gi-orange);
+  box-shadow: 0 0 0 4px rgba(244, 118, 12, 0.25);
+}
+
+/* =========================================================
+   BOTÃO — "carregar energia"
+   ========================================================= */
+button {
+  align-self: center;
+  margin-top: 0.25rem;
+  font-family: 'Bangers', cursive;
+  font-size: 1.25rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--paper);
+  background: linear-gradient(135deg, var(--gi-orange), var(--db-red));
+  border: 3px solid var(--ink);
+  padding: 0.75rem 2.5rem;
+  cursor: pointer;
+  clip-path: polygon(8% 0, 100% 0, 92% 100%, 0 100%);
+  box-shadow: 4px 4px 0 var(--ink);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+button:hover {
+  animation: powerup 0.9s ease-in-out infinite;
+}
+button:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+button:focus-visible {
+  outline: 3px solid var(--ki-gold);
+  outline-offset: 3px;
+}
+@keyframes powerup {
+  0%, 100% {
+    box-shadow: 4px 4px 0 var(--ink), 0 0 0 rgba(255, 210, 63, 0);
+  }
+  50% {
+    box-shadow: 4px 4px 0 var(--ink), 0 0 25px 6px rgba(255, 210, 63, 0.8);
+  }
+}
+
+/* =========================================================
+   RESULTADO — TELA DE SCOUTER (elemento-assinatura)
+   ========================================================= */
+#resultado {
+  position: relative;
+  overflow: hidden;
+  min-height: 4.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem 1rem 1rem;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 1.5rem;
+  letter-spacing: 1px;
+  color: var(--scouter-green);
+  text-shadow: 0 0 8px rgba(57, 255, 106, 0.8);
+  text-align: center;
+  background: linear-gradient(160deg, #04140b 0%, #062b18 60%, #04140b 100%);
+  border: 3px solid var(--ink);
+  border-radius: 10px;
+  box-shadow:
+    0 0 0 4px var(--ink),
+    0 0 25px rgba(57, 255, 106, 0.45),
+    inset 0 0 15px rgba(0, 0, 0, 0.6);
+}
+#resultado::before {
+  content: 'NÍVEL DE PODER';
+  position: absolute;
+  top: 0.5rem;
+  left: 0.9rem;
+  font-size: 0.6rem;
+  letter-spacing: 2px;
+  color: rgba(57, 255, 106, 0.7);
+}
+#resultado::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.18) 0px,
+    rgba(0, 0, 0, 0.18) 2px,
+    transparent 2px,
+    transparent 4px
+  );
+  animation: scan 6s linear infinite;
+}
+@keyframes scan {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(8px); }
+}
+
+/* =========================================================
+   TABELA DE CLASSIFICAÇÃO
+   ========================================================= */
+h2 {
+  margin: 0.5rem 0 0;
+  font-family: 'Bangers', cursive;
+  font-size: 1.2rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-bottom: 3px solid var(--gi-orange);
+  padding-bottom: 0.4rem;
+}
+
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+li {
+  position: relative;
+  padding-left: 2.4rem;
+  min-height: 1.7rem;
+  display: flex;
+  align-items: center;
+  font-size: 0.92rem;
+}
+li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 1.7rem;
+  height: 1.7rem;
+  transform: translateY(-50%);
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #fff2c4, var(--gi-orange) 55%, var(--gi-orange-dark) 100%);
+  box-shadow: 0 0 0 2px var(--ink);
+}
+li::after {
+  content: '★';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 1.7rem;
+  height: 1.7rem;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--db-red);
+  font-size: 0.7rem;
+  text-shadow: 0 0 1px rgba(0, 0, 0, 0.4);
+}
+
+/* =========================================================
+   AVISO FINAL
+   ========================================================= */
+body > p:last-of-type {
+  margin-top: 0.5rem;
+  padding-top: 0.75rem;
+  border-top: 1px dashed rgba(17, 19, 26, 0.3);
+  font-size: 0.8rem;
+  color: rgba(17, 19, 26, 0.65);
+}
+
+/* =========================================================
+   RESPONSIVO
+   ========================================================= */
+@media (max-width: 480px) {
+  body {
+    margin: 24px 16px;
+    padding: 1.5rem;
+  }
+  button {
+    align-self: stretch;
+  }
+}
+
+/* =========================================================
+   ACESSIBILIDADE — respeita preferência por menos movimento
+   ========================================================= */
+@media (prefers-reduced-motion: reduce) {
+  button:hover {
+    animation: none;
+  }
+  #resultado::after {
+    animation: none;
+  }
+}

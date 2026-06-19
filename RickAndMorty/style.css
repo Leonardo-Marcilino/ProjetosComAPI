@@ -1,0 +1,107 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #000;
+    color: #fff;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    text-align: center;
+    padding: 20px;
+}
+
+header img {
+    width: 150px;
+}
+
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 60px 80px;
+}
+
+.hero-texto {
+    max-width: 450px;
+}
+
+.hero-texto h1 {
+    font-size: 42px;
+    margin-bottom: 20px;
+}
+
+.hero-texto h1 span {
+    color: #00b5cc;
+}
+
+.hero-texto p {
+    font-size: 14px;
+    color: #ccc;
+    margin-bottom: 25px;
+    line-height: 1.6;
+}
+
+.hero-texto a {
+    background-color: #00b5cc;
+    color: #000;
+    padding: 10px 20px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+.frase {
+    margin-top: 25px;
+    color: #555 ;
+    font-size: 13px;
+}
+
+.hero-imagem img {
+    width: 350px;
+}
+
+.personagens {
+    padding: 40px 80px;
+}
+
+.personagens h2 {
+    font-size: 28px;
+    margin-bottom: 30px;
+}
+
+.lista-personagens {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.card {
+    background-color: #1a1a1a;
+    border-radius: 10px;
+    width: 220px;
+    overflow: hidden;
+}
+
+.card img {
+    width: 100%;
+}
+
+.card-info {
+    padding: 12px;
+}
+
+.card-info h3 {
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+.card-info p {
+    font-size: 13px;
+    color: #ccc;
+    margin-bottom: 5px;
+}
